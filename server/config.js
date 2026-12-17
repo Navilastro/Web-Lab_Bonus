@@ -6,9 +6,17 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+const rawPort = process.env.PORT?.trim();
+const port = rawPort ? Number(rawPort) : 3000;
+
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error(`Invalid PORT value: "${process.env.PORT}"`);
+  process.exit(1);
+}
+
 const config = Object.freeze({
-  port: process.env.PORT || 3000,
-  nodeEnv: process.env.NODE_ENV || 'development',
+  port,
+  nodeEnv: process.env.NODE_ENV?.trim() || 'development',
   mongoUri: process.env.MONGODB_URI.trim(),
 });
 

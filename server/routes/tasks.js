@@ -6,13 +6,13 @@ import HttpError from '../middleware/HttpError.js';
 
 const router = Router();
 
-function parsePositiveInt(value, fallback, fieldName) {
+function parsePositiveInt(value, fallback, fieldName, max = Infinity) {
   if (value === undefined) {
     return fallback;
   }
   const str = String(value).trim();
   const num = Number(str);
-  if (!str || !Number.isInteger(num) || num < 1) {
+  if (!str || !Number.isInteger(num) || num < 1 || num > max) {
     throw new HttpError(400, `Invalid ${fieldName} query parameter`);
   }
   return num;
@@ -37,7 +37,7 @@ router.get('/', async (req, res) => {
   }
 
   const page = parsePositiveInt(req.query.page, 1, 'page');
-  const limit = parsePositiveInt(req.query.limit, 10, 'limit');
+  const limit = parsePositiveInt(req.query.limit, 10, 'limit', 50);
 
   const [items, total] = await Promise.all([
     Task.find(filter)
