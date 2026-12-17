@@ -1,14 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import CoursePage from './pages/CoursePage.jsx';
 import TasksPage from './pages/TasksPage.jsx';
-
-function CoursePlaceholder() {
-  return (
-    <section className="panel">
-      <h2>Course Details</h2>
-      <p className="muted">Course page coming in the next commit.</p>
-    </section>
-  );
-}
 
 function NotFoundPage() {
   return (
@@ -36,7 +28,7 @@ export default function App() {
       <main className="main-content">
         <Routes>
           <Route path="/" element={<TasksPage />} />
-          <Route path="/courses/:id" element={<CoursePlaceholder />} />
+          <Route path="/courses/:id" element={<CoursePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
